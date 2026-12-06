@@ -1,143 +1,59 @@
 #linux-viikko-6
+I used my existing Server A. I installed Docker, started SearXNG and configured Nginx, DNS and HTTPS.
 
-In this assignment, I used my existing Server A. I installed Docker and ran SearXNG in a container.
-I used Nginx because it was already installed on my server. I did not install Apache.
-Installing Docker and running SearXNG
+1. Docker and SearXNG
 
-First, I installed Docker using the Ubuntu package:
+I installed Docker and downloaded the SearXNG image:
 
 sudo apt update
 sudo apt install docker.io
-
-After that, I downloaded the SearXNG image:
-
 sudo docker pull searxng/searxng:latest
 
-I started the container with this command:
-
-sudo docker run -d \
-  --name searxng \
-  --restart unless-stopped \
-  -p 127.0.0.1:8080:8080 \
-  -e SEARXNG_BASE_URL=http://193.166.24.219/salainenhakukone/ \
-  searxng/searxng:latest
-
-The container runs in the background. I used --restart unless-stopped so it can start again after a server restart.
-
-I used 127.0.0.1:8080 so the container can be accessed locally through Nginx instead of exposing port 8080 directly to the internet.
-
-I checked that the container was running with:
+I started the container with --restart unless-stopped and checked it using:
 
 sudo docker ps
-
-I also checked its resource usage with:
-
 sudo docker stats --no-stream
 
 2. Nginx reverse proxy
 
-I configured Nginx to forward requests from:
+I configured Nginx to forward requests to SearXNG running in Docker on port 8080.
+
+SearXNG address:
 
 http://193.166.24.219/salainenhakukone/
 
-to SearXNG running on:
+3. DNS and HTTPS
 
-http://127.0.0.1:8080/
+I reserved srv005.dyn.oulu.net and used Hurricane Electric to point it to my server's public IP (193.166.24.219).
 
-This means that users can open SearXNG through the normal web server address without accessing the container directly.
+I downloaded the wildcard certificate from the course material, configured HTTPS in Nginx and opened TCP port 443 in the Pouta security group.
 
-I tested the address in my browser and SearXNG opened correctly.
+HTTPS address: https://srv005.dyn.oulu.net/
 
-3. DNS name
+HTTP address: http://srv005.dyn.oulu.net/
 
-I reserved the DNS name:
+4. Two virtual websites
 
-srv005.dyn.oulu.net
+I configured two websites on the same Linux server using Nginx.
 
-I used Hurricane Electric Dynamic DNS to update the DNS record. The record points to my server's public IP address:
+HTTPS: https://srv005.dyn.oulu.net/
 
-193.166.24.219
+Document root: /var/www/srv005
 
-I checked that the DNS name resolved to the correct IP address.
+HTTP: http://fip-193-166-24-219.kaj.poutavm.fi/
 
-4. HTTPS and SSL certificate
+Document root: /var/www/fip
 
-I downloaded the wildcard certificate provided in the course material.
+Both DNS names point to the same server and public IP address. Nginx checks the hostname and shows the correct website. The pages have different HTML content and separate document roots.
 
-The certificate files are:
+5. Screenshots and testing
 
-dyn.oulu.net.pem
+I uploaded screenshots of Docker, the running container and its resource usage to GitHub and my web server.
 
-dyn.oulu.net.key
+Screenshots: http://193.166.24.219/viikko6/
 
-I configured Nginx to use these files for HTTPS.
+I restarted the server and checked that SearXNG started automatically. I also tested the websites, and everything worked.
 
-I also added an incoming TCP port 443 rule to the Pouta security group because HTTPS uses port 443.
+Summary
 
-The HTTPS address is:
-
-https://srv005.dyn.oulu.net
-
-I tested the address in my browser and it worked.
-
-I did not install Certbot because I used the wildcard certificate provided in the course material.
-
-5. Two virtual web services
-
-I configured two different websites on the same server using Nginx.
-
-HTTPS website
-
-Address:
-
-https://srv005.dyn.oulu.net
-
-Document root:
-
-/var/www/srv005
-
-This website uses HTTPS and has its own HTML page.
-
-HTTP website
-
-Address:
-
-http://fip-193-166-24-219.kaj.poutavm.fi
-
-Document root:
-
-/var/www/fip
-
-This website uses HTTP and has different HTML content from the HTTPS website.
-
-Both websites run on the same server, but they have separate Nginx configurations and document roots.
-
-6. Firewall rules
-
-I checked the Pouta security group and made sure the required incoming ports were allowed:
-
-TCP 22 for SSH
-
-TCP 80 for HTTP
-
-TCP 443 for HTTPS
-
-I did not change the existing SSH and HTTP rules. I added the HTTPS rule for port 443.
-
-7. Screenshots
-
-I added screenshots to this GitHub repository showing:
-
-The running SearXNG Docker container (docker ps).
-
-Docker resource usage (docker stats --no-stream).
-
-SearXNG opened in the browser.
-
-8. Summary
-
-In this assignment, I learned how to run an application inside a Docker container and connect it to Nginx using a reverse proxy.
-
-I also configured a DNS name, installed a wildcard SSL certificate and created two virtual websites on the same Linux server.
-
-At the end, I tested the addresses and checked that the Docker container was still running.
+I learned how to use Docker, SearXNG, Nginx reverse proxy, DNS, HTTPS and virtual websites.
