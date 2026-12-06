@@ -1,4 +1,4 @@
-##linux-viikko-6
+Week 6 – Docker and Web Server
 
 I used my existing Server A. I installed Docker, started SearXNG and configured Nginx, DNS and HTTPS.
 
@@ -37,11 +37,15 @@ HTTP address: http://srv005.dyn.oulu.net/
 
 I configured two websites on the same Linux server using Nginx.
 
-HTTPS: https://srv005.dyn.oulu.net/
+HTTPS website
+
+Address: https://srv005.dyn.oulu.net/
 
 Document root: /var/www/srv005
 
-HTTP: http://fip-193-166-24-219.kaj.poutavm.fi/
+HTTP website
+
+Address: http://fip-193-166-24-219.kaj.poutavm.fi/
 
 Document root: /var/www/fip
 
