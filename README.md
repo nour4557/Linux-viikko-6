@@ -1,4 +1,5 @@
 #linux-viikko-6
+
 I used my existing Server A. I installed Docker, started SearXNG and configured Nginx, DNS and HTTPS.
 
 1. Docker and SearXNG
