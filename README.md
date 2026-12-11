@@ -31,13 +31,11 @@ HTTPS website
 
 Address: https://srv005.dyn.oulu.net/
 
-Document root: /var/www/srv005
 
 HTTP website
 
 Address: http://fip-193-166-24-219.kaj.poutavm.fi/
 
-Document root: /var/www/fip
 
 Both names point to the same server. Nginx uses the hostname to show the correct page. The websites have different content and separate document roots.
 
