@@ -1,4 +1,4 @@
-## Week 6 – Docker and Web Server
+## Week 6 Docker and Web Server
 I used my existing Server A for this assignment.
 
 ## 1. Docker and SearXNG
