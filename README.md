@@ -1,5 +1,5 @@
 ## Week 6 – Docker and Web Server
-I used my existing Server A for this assignment. I installed Docker, started SearXNG and configured Nginx, DNS and HTTPS.
+I used my existing Server A for this assignment.
 
 ## 1. Docker and SearXNG
 I installed Docker using sudo apt update and sudo apt install docker.io.
